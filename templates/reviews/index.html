@@ -1,0 +1,79 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Review Writer</title>
+  <link rel="stylesheet" href="{% static 'reviews/styles.css' %}">
+  <script defer src="{% static 'reviews/app.js' %}"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace-card" aria-labelledby="form-title">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Review Studio</p>
+          <h1 id="form-title">AI Review Writer</h1>
+          <p class="description">Turn quick notes or voice dictation into a polished customer review using your local Gemma model.</p>
+        </div>
+        <div class="hero-actions">
+          <span id="status-badge" class="status-badge">Ready</span>
+          <button type="button" id="go-back-button" class="ghost-button">Go Back</button>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        <form id="review-form" class="review-form">
+          <label class="field">
+            <span>Business Type</span>
+            <input id="business-type" name="business_type" list="business-types" autocomplete="off" placeholder="Search or choose a category" required>
+            <datalist id="business-types">
+              {% for business_type in business_types %}
+                <option value="{{ business_type }}"></option>
+              {% endfor %}
+            </datalist>
+          </label>
+
+          <fieldset class="rating-field">
+            <legend>Star Rating</legend>
+            <div class="stars" role="radiogroup" aria-label="Star rating">
+              <button type="button" class="star" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">&#9733;</button>
+              <button type="button" class="star" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="star" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="star" data-rating="4" role="radio" aria-checked="true" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="star" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">&#9733;</button>
+            </div>
+            <input type="hidden" id="star-rating" name="star_rating" value="4">
+          </fieldset>
+
+          <label class="field notes-field">
+            <span>Experience Notes</span>
+            <textarea id="raw-keywords" name="raw_keywords" rows="9" placeholder="Add details, keywords, or dictate your experience..." required></textarea>
+            <button type="button" id="speak-button" class="speak-button" aria-pressed="false">Speak</button>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="generate-button" class="primary-button">Generate Review</button>
+          </div>
+        </form>
+
+        <section class="output-panel" aria-labelledby="output-title">
+          <div class="output-heading">
+            <div>
+              <p class="eyebrow">Streaming Output</p>
+              <h2 id="output-title">Generated Review</h2>
+            </div>
+            <div class="output-actions">
+              <button type="button" id="copy-button" class="icon-button" disabled>Copy</button>
+              <button type="button" id="share-button" class="icon-button" disabled>Share</button>
+            </div>
+          </div>
+          <div id="status" class="status" role="status" aria-live="polite">Ready</div>
+          <article id="review-output" class="review-output" aria-live="polite"></article>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
